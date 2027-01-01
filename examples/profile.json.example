@@ -1,0 +1,6 @@
+{
+  "targets": [
+    {"alias": "Pi-hole principal", "ip": "192.0.2.53", "port": 53, "allow": "allowed.test", "block": "blocked.test"}
+  ],
+  "udp": 60, "tcp": 300, "days": 30, "budget": 3456, "timeout": 2, "jitter": 0
+}

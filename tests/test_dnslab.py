@@ -107,7 +107,7 @@ class ProtocolTests(unittest.TestCase):
     def test_classification(self):
         for rcode, addresses, expectation, status in (
             ("NOERROR", ["0.0.0.0"], "BLOCK", "PASS"),
-            ("NXDOMAIN", [], "BLOCK", "PASS"),
+            ("NXDOMAIN", [], "BLOCK", "WARN"),
             ("NOERROR", [], "BLOCK", "WARN"),
             ("SERVFAIL", [], "BLOCK", "FAIL"),
             ("NOERROR", ["192.0.2.1"], "BLOCK", "FAIL"),
@@ -154,7 +154,7 @@ class CLITests(unittest.TestCase):
     def test_end_to_end_and_reports(self):
         with tempfile.TemporaryDirectory() as tmp:
             j, h = Path(tmp) / "report.json", Path(tmp) / "report.html"
-            result = self.cli("ads.example.test", "--json", str(j), "--html", str(h))
+            result = self.cli("ads.example.test", "--private-details", "--json", str(j), "--html", str(h))
             self.assertEqual(result.returncode, 0, result.stderr + result.stdout)
             self.assertEqual(json.loads(j.read_text())["counts"], {"PASS": 4, "FAIL": 0, "WARN": 0})
             self.assertIn("4 PASS", h.read_text())
@@ -165,7 +165,8 @@ class CLITests(unittest.TestCase):
             self.assertEqual(self.cli("ads.example.test", "--json", str(j)).returncode, 2)
 
     def test_nxdomain(self):
-        self.assertEqual(self.cli("nx.example.test").returncode, 0)
+        self.assertEqual(self.cli("nx.example.test").returncode, 2)
+        self.assertEqual(self.cli("nx.example.test", "--block-mode", "nxdomain").returncode, 0)
 
     def test_nodata_inconclusive(self):
         self.assertEqual(self.cli("empty.example.test").returncode, 2)
