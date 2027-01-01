@@ -17,3 +17,33 @@ reports/
 .idea/
 .vscode/
 .DS_Store
+
+*.sqlite*
+*.db*
+
+# Local development
+.graph-local/
+graphify-out/
+
+# Local credentials, private exports and backup copies
+.envrc
+.netrc
+.npmrc
+.pypirc
+*.ppk
+*.p8
+*.jks
+*.kdbx
+*.ovpn
+*.bak
+*.patch
+*.diff
+*.tar*
+*.gz
+id_rsa*
+id_ed25519*
+credentials*
+secrets*
+*.local
+private/
+.dnslab-monitor/
