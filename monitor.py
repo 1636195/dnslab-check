@@ -199,7 +199,11 @@ def delay(period, streak):
 
 
 def stamp(ts):
-    return datetime.datetime.fromtimestamp(ts, datetime.UTC).strftime("%Y-%m-%d %H:%MZ") if ts else "—"
+    if ts is None:
+        return "—"
+    # Windows fromtimestamp rejects negative values in early chart windows.
+    epoch = datetime.datetime(1970, 1, 1, tzinfo=datetime.UTC)
+    return (epoch + datetime.timedelta(seconds=ts)).strftime("%Y-%m-%d %H:%MZ")
 
 
 def state(row, now, period):

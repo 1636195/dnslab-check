@@ -359,3 +359,8 @@ class Monitor(unittest.TestCase):
         with contextlib.closing(m.database(path)) as db:
             self.assertEqual(m.latest(db, "DNS-1", "UDP")[8:], (0,0,""))
             self.assertEqual(db.execute("PRAGMA integrity_check").fetchone()[0], "ok")
+
+    def test_chart_time_at_epoch(self):
+        self.assertEqual(m.stamp(-60), "1969-12-31 23:59Z")
+        self.assertEqual(m.stamp(0), "1970-01-01 00:00Z")
+        self.assertEqual(m.stamp(None), "—")
